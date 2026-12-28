@@ -7,6 +7,7 @@
 
 #if BGFX_CONFIG_RENDERER_DIRECT3D12
 #	include "renderer_d3d12.h"
+#	include <bgfx/d3d12_ext.h>
 #	include "video_d3d12.h"
 #	include <bx/pixelformat.h>
 
@@ -8241,7 +8242,7 @@ namespace bgfx { namespace d3d12
 
 				clearValue = (D3D12_CLEAR_VALUE*)BX_STACK_ALLOC(sizeof(D3D12_CLEAR_VALUE) );
 				clearValue->Format = tfi.m_fmtDsv;
-				clearValue->DepthStencil.Depth   = 1.0f;
+				clearValue->DepthStencil.Depth   = (m_flags & BGFX_TEXTURE_RT_CLEAR_DEPTH_ZERO) ? 0.0f : 1.0f;
 				clearValue->DepthStencil.Stencil = 0;
 			}
 			else if (renderTarget)
