@@ -6854,8 +6854,8 @@ namespace bgfx { namespace d3d12
 	{
 		while (0 < m_control.getNumUsed() )
 		{
-			consume();
-
+			// Once the requested fence has passed, only retire ready lists.
+			// Blocking on the next list here can serialize consecutive frames.
 			if (!_finishAll
 			&&  _waitFence <= m_completedFence)
 			{
@@ -6866,6 +6866,8 @@ namespace bgfx { namespace d3d12
 
 				return;
 			}
+
+			consume();
 		}
 
 		BX_ASSERT(0 == m_control.getNumUsed(), "");
