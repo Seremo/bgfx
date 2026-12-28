@@ -6490,7 +6490,7 @@ namespace bgfx { namespace d3d12
 		}
 
 		m_completedFence = 0;
-		m_currentFence   = 0;
+		m_currentFence   = 1; // Zero is already complete at fence creation.
 		DX_CHECK(_device->CreateFence(
 			  0
 			, D3D12_FENCE_FLAG_NONE
