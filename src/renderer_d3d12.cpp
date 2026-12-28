@@ -8097,7 +8097,8 @@ namespace bgfx { namespace d3d12
 
 			const bool needResolve = true
 				&& 1 < msaa.Count
-				&& (0 == (m_flags & BGFX_TEXTURE_MSAA_SAMPLE) || depth)
+				&& (0 == (m_flags & BGFX_TEXTURE_MSAA_SAMPLE)
+					|| (depth && 0 == (m_flags & BGFX_TEXTURE_MSAA_SAMPLE_ONLY) ) )
 				&& !writeOnly
 				;
 
@@ -9166,7 +9167,8 @@ namespace bgfx { namespace d3d12
 		return true
 			&& 1  < m_sampleDesc.Count
 			&& 0 != (m_flags & BGFX_TEXTURE_MSAA_SAMPLE)
-			&& !bimg::isDepth(bimg::TextureFormat::Enum(m_textureFormat) )
+			&& (0 != (m_flags & BGFX_TEXTURE_MSAA_SAMPLE_ONLY)
+				|| !bimg::isDepth(bimg::TextureFormat::Enum(m_textureFormat) ) )
 			;
 	}
 

@@ -460,6 +460,9 @@ constdef TextureFlags : inline ulong
 	// Its memory is not allocated where the renderer can do without it.
 	RTTRANSIENT            = 0x0000010000000000,
 
+	// With MSAA_SAMPLE, omit the single-sample copy. Use only multisample samplers (D3D11/12).
+	MSAASAMPLEONLY         = 0x0000080000000000,
+
 	// Texture is shared with other device or other process.
 	EXTERNALSHARED         = 0x0001000000000000,
 

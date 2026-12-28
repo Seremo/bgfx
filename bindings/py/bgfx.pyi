@@ -828,6 +828,8 @@ class TextureFlags(enum.IntFlag):
 	# not loaded, not stored (a multisampled one is still resolved).
 	# Its memory is not allocated where the renderer can do without it.
 	RtTransient = 0x10000000000
+	# With MSAA_SAMPLE, omit the single-sample copy. Use only multisample samplers (D3D11/12).
+	MsaaSampleOnly = 0x80000000000
 	# Texture is shared with other device or other process.
 	ExternalShared = 0x1000000000000
 	# Texture may be sampled and rendered with either sRGB-ness,

@@ -257,6 +257,7 @@ flag.Texture { bits = 64, section = "Textures" }
 	.RtTransient      (41) --- Render target's contents are kept only within a render pass:
 	                       --- not loaded, not stored (a multisampled one is still resolved).
 	                       --- Its memory is not allocated where the renderer can do without it.
+	.MsaaSampleOnly   (44) --- With MSAA_SAMPLE, omit the single-sample copy. Use only multisample samplers (D3D11/12).
 	.ExternalShared   (49) --- Texture is shared with other device or other process.
 	.SrgbMutable      (55) --- Texture may be sampled and rendered with either sRGB-ness,
 	                       --- not just the one implied by its format. Every bind and

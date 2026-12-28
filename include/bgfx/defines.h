@@ -319,6 +319,7 @@
 /// not loaded, not stored (a multisampled one is still resolved).
 /// Its memory is not allocated where the renderer can do without it.
 #define BGFX_TEXTURE_RT_TRANSIENT                 UINT64_C(0x0000010000000000)
+#define BGFX_TEXTURE_MSAA_SAMPLE_ONLY             UINT64_C(0x0000080000000000) //!< With MSAA_SAMPLE, omit the single-sample copy. Use only multisample samplers (D3D11/12).
 #define BGFX_TEXTURE_EXTERNAL_SHARED              UINT64_C(0x0001000000000000) //!< Texture is shared with other device or other process.
 
 /// Texture may be sampled and rendered with either sRGB-ness,

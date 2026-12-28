@@ -446,6 +446,9 @@ pub const TextureFlags_ReadBack: TextureFlags               = 0x0000800000000000
 /// Its memory is not allocated where the renderer can do without it.
 pub const TextureFlags_RtTransient: TextureFlags            = 0x0000010000000000;
 
+/// With MSAA_SAMPLE, omit the single-sample copy. Use only multisample samplers (D3D11/12).
+pub const TextureFlags_MsaaSampleOnly: TextureFlags         = 0x0000080000000000;
+
 /// Texture is shared with other device or other process.
 pub const TextureFlags_ExternalShared: TextureFlags         = 0x0001000000000000;
 

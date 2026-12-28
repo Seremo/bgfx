@@ -7062,6 +7062,18 @@ namespace bgfx
 			);
 
 		BGFX_ERROR_CHECK(false
+			|| 0 == (_flags & BGFX_TEXTURE_MSAA_SAMPLE_ONLY)
+			|| (0 != (_flags & BGFX_TEXTURE_MSAA_SAMPLE)
+				&& (_flags & BGFX_TEXTURE_RT_MSAA_MASK) > BGFX_TEXTURE_RT
+				&& 0 == (_flags & BGFX_TEXTURE_RT_WRITE_ONLY) )
+			, _err
+			, BGFX_ERROR_TEXTURE_VALIDATION
+			, "MSAA_SAMPLE_ONLY requires MSAA_SAMPLE and a readable multisampled render target."
+			, "Texture format: %s."
+			, getName(_format)
+			);
+
+		BGFX_ERROR_CHECK(false
 			|| 0 == (_flags & BGFX_TEXTURE_MSAA_SAMPLE)
 			|| 0 != (g_caps.formats[_format] & BGFX_CAPS_FORMAT_TEXTURE_MSAA)
 			, _err

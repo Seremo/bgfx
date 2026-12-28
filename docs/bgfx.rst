@@ -639,6 +639,7 @@ Textures
 .. doxygendefine:: BGFX_TEXTURE_BLIT_DST
 .. doxygendefine:: BGFX_TEXTURE_READ_BACK
 .. doxygendefine:: BGFX_TEXTURE_RT_TRANSIENT
+.. doxygendefine:: BGFX_TEXTURE_MSAA_SAMPLE_ONLY
 .. doxygendefine:: BGFX_TEXTURE_EXTERNAL_SHARED
 .. doxygendefine:: BGFX_TEXTURE_SRGB_MUTABLE
 

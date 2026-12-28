@@ -730,6 +730,11 @@ public static class bgfx
 		RtTransient            = 0x0000010000000000,
 	
 		/// <summary>
+		/// With MSAA_SAMPLE, omit the single-sample copy. Use only multisample samplers (D3D11/12).
+		/// </summary>
+		MsaaSampleOnly         = 0x0000080000000000,
+
+		/// <summary>
 		/// Texture is shared with other device or other process.
 		/// </summary>
 		ExternalShared         = 0x0001000000000000,

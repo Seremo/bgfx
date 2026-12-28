@@ -347,6 +347,7 @@ enum Texture: Texture_{
 	Its memory is not allocated where the renderer can do without it.
 	*/
 	rtTransient     = 0x0000_0100_0000_0000,
+	msaaSampleOnly  = 0x0000_0800_0000_0000, ///With MSAA_SAMPLE, omit the single-sample copy. Use only multisample samplers (D3D11/12).
 	externalShared  = 0x0001_0000_0000_0000, ///Texture is shared with other device or other process.
 	/**
 	Texture may be sampled and rendered with either sRGB-ness,
