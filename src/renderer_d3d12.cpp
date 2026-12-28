@@ -2673,7 +2673,7 @@ namespace bgfx { namespace d3d12
 			{
 				int64_t start = bx::getHPCounter();
 
-				m_cmd.finish(m_backBufferColorFence[(m_backBufferColorIdx-1) % m_scd.bufferCount]);
+				m_cmd.finish(m_backBufferColorFence[(m_backBufferColorIdx + m_scd.bufferCount - 1) % m_scd.bufferCount]);
 
 				HRESULT hr = S_OK;
 				uint32_t syncInterval = !!(m_reset & BGFX_RESET_VSYNC);
@@ -3343,7 +3343,7 @@ namespace bgfx { namespace d3d12
 			}
 			else if (NULL != mainFrameBuffer().m_swapChain)
 			{
-				uint32_t idx = (m_backBufferColorIdx-1) % m_scd.bufferCount;
+				uint32_t idx = (m_backBufferColorIdx + m_scd.bufferCount - 1) % m_scd.bufferCount;
 				m_cmd.finish(m_backBufferColorFence[idx]);
 				backBuffer = mainFrameBuffer().m_backBufferColor[idx];
 			}
